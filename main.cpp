@@ -123,31 +123,6 @@ void mostrarCaminho(const GrafoPonderado& g, const string& titulo, const Resulta
          << totalTempo % 60 << "min" << setfill(' ') << "\n";
 }
 
-vector<vector<int>> montarMatriz(const GrafoPonderado& g, Criterio c) {
-    vector<vector<int>> m(g.numVertices, vector<int>(g.numVertices, INF));
-    for (int i = 0; i < g.numVertices; i++) {
-        m[i][i] = 0;
-        for (const Aresta& a : g.listaAdj[i]) {
-            m[i][a.destino] = pesoDa(a, c);
-        }
-    }
-    return m;
-}
-
-void mostrarMatriz(const GrafoPonderado& g, const string& titulo, const vector<vector<int>>& m) {
-    cout << "\n=== " << titulo << " ===\n"; // Claude ajudou a deixa o cout mais bonito
-    cout << setw(16) << " ";
-    for (int j = 0; j < g.numVertices; j++) cout << setw(16) << g.nomes[j];
-    cout << "\n";
-    for (int i = 0; i < g.numVertices; i++) {
-        cout << setw(16) << g.nomes[i];
-        for (int j = 0; j < g.numVertices; j++) {
-            if (m[i][j] == INF) cout << setw(16) << "INF";
-            else                cout << setw(16) << m[i][j];
-        }
-        cout << "\n";
-    }
-}
 // representar a rota otimizada geral, minimizando o custo total de deslocamentos 
 // necessários para conectar todos os destinos.
 // Claude ajudou a resolver erros na função prim
@@ -250,10 +225,6 @@ int main() {
     int destino = 7;  // Italia
 
     mostrarGrafo(g);
-
-    mostrarMatriz(g, "MATRIZ DE CUSTO (R$)",     montarMatriz(g, CUSTO));
-    mostrarMatriz(g, "MATRIZ DE DISTANCIA (km)", montarMatriz(g, DISTANCIA));
-    mostrarMatriz(g, "MATRIZ DE TEMPO (min)",    montarMatriz(g, TEMPO));
 
     mostrarCaminho(g, "MENOR CAMINHO POR CUSTO",     dijkstra(g, origem, CUSTO),     destino);
     mostrarCaminho(g, "MENOR CAMINHO POR DISTANCIA", dijkstra(g, origem, DISTANCIA), destino);
