@@ -216,6 +216,36 @@ int main() {
     // Exemplo pra mim nn precisar ir lá em cima checar
     // Origem, Destino, Custo, Distancia, Tempo
     // g.adicionarAresta(0, 1, 5500, 8170, 24 * 60);   // Brasil -> EUA
+    g.adicionarAresta(0, 1, 5200, 9450, 12); // Brasil -> Reino Unido
+    g.adicionarAresta(0, 2, 5500, 8170, 24); // Brasil -> Estados Unidos
+    g.adicionarAresta(0, 3, 5100, 9400, 11.5); // Brasil -> França
+    g.adicionarAresta(1, 0, 5200, 9450, 12); // Reino Unido -> Brasil
+    g.adicionarAresta(1, 2, 3800, 5570, 8); // Reino Unido -> Estados Unidos
+    g.adicionarAresta(1, 3, 1100, 500, 2); // Reino Unido -> França
+    g.adicionarAresta(2, 0, 5500, 8170, 24); // Estados Unidos -> Brasil
+    g.adicionarAresta(2, 1, 4800, 6030, 13); // Estados Unidos -> Reino Unido
+    g.adicionarAresta(2, 3, 4200, 5840, 7.5); // Estados Unidos -> França
+    g.adicionarAresta(3, 0, 5100, 9400, 11.5); // França -> Brasil
+    g.adicionarAresta(3, 1, 1100, 500, 2); // França -> Reino Unido
+    g.adicionarAresta(3, 2, 4200, 5840, 7.5); // França -> Estados Unidos
+    g.adicionarAresta(3, 4, 920, 520, 3); // França -> Países Baixos
+    g.adicionarAresta(3, 6, 850, 1350, 2.25); // França -> Eslováquia
+    g.adicionarAresta(3, 7, 780, 1420, 2); // França -> Itália
+    g.adicionarAresta(4, 3, 920, 520, 3); // Países Baixos -> França
+    g.adicionarAresta(4, 5, 580, 650, 6); // Países Baixos -> Alemanha
+    g.adicionarAresta(4, 6, 980, 985, 13); // Países Baixos -> Eslováquia
+    g.adicionarAresta(5, 4, 580, 650, 6); // Alemanha -> Países Baixos
+    g.adicionarAresta(5, 6, 450, 680, 7); // Alemanha -> Eslováquia
+    g.adicionarAresta(5, 7, 1100, 1180, 2); // Alemanha -> Itália
+    g.adicionarAresta(6, 3, 850, 1350, 2.25); // Eslováquia -> França
+    g.adicionarAresta(6, 4, 980, 985, 13); // Eslováquia -> Países Baixos
+    g.adicionarAresta(6, 5, 550, 660, 6); // Eslováquia -> Alemanha
+    g.adicionarAresta(6, 7, 620, 1120, 1.75); // Eslováquia -> Itália
+    g.adicionarAresta(7, 3, 780, 1420, 2); // Itália -> França
+    g.adicionarAresta(7, 5, 1100, 1180, 2); // Itália -> Alemanha
+    g.adicionarAresta(7, 6, 620, 1120, 1.75); // Itália -> Eslováquia
+
+
 
 
     int origem = 0;   // Brasil
