@@ -10,6 +10,7 @@ using namespace std;
 
 const int INF = INT_MAX;
 
+// Claude sugeriu usar enum ao inves de criar 3 dijkstra
 enum Criterio { CUSTO, DISTANCIA, TEMPO };
 
 struct Aresta {
@@ -63,7 +64,7 @@ Resultado dijkstra(const GrafoPonderado& g, int origem, Criterio criterio) {
     vector<int> anterior(g.numVertices, -1);
     vector<bool> visitado(g.numVertices, false);
 
-    // Min-heap: (distancia, vertice)
+    // Min-heap
     priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
 
     dist[origem] = 0;
@@ -78,7 +79,7 @@ Resultado dijkstra(const GrafoPonderado& g, int origem, Criterio criterio) {
 
         for (const Aresta& a : g.listaAdj[u]) {
             int v = a.destino;
-            int peso = pesoDa(a, criterio);
+            int peso = pesoDa(a, criterio); // retorna o valor q a gente quer de acordo com o criterio do enum e a aresta
 
             if (dist[u] != INF && dist[u] + peso < dist[v]) {
                 dist[v] = dist[u] + peso;
@@ -147,7 +148,9 @@ void mostrarMatriz(const GrafoPonderado& g, const string& titulo, const vector<v
         cout << "\n";
     }
 }
-
+// representar a rota otimizada geral, minimizando o custo total de deslocamentos 
+// necessários para conectar todos os destinos.
+// Claude ajudou a resolver erros na função prim
 void prim(const GrafoPonderado& g, int inicio, Criterio criterio) {
     vector<bool> naArvore(g.numVertices, false);
     vector<int> chave(g.numVertices, INF);
@@ -195,7 +198,7 @@ void mostrarGrafo(const GrafoPonderado& g) {
     cout << "=== GRAFO ORIGINAL (lista de adjacencia) ===\n";
     for (int i = 0; i < g.numVertices; i++) {
         cout << g.nomes[i] << " (" << g.listaAdj[i].size() << " arestas):\n";
-        for (const Aresta& a : g.listaAdj[i]) {
+        for (const Aresta& a : g.listaAdj[i]) { // Claude ajudou a fazer esse cout bonito
             cout << "   -> " << g.nomes[a.destino]
                  << " | R$ " << a.custo
                  << " | " << a.distancia << " km"
@@ -209,21 +212,11 @@ int main() {
     GrafoPonderado g(8);
     g.nomes = {"Brasil", "Estados Unidos", "Reino Unido", "Franca",
                "Paises Baixos", "Eslovaquia", "Alemanha", "Italia"};
-    g.adicionarAresta(0, 1, 5500, 8170, 24 * 60);   // Brasil -> EUA
-    g.adicionarAresta(1, 2, 4800, 6030, 13 * 60);   // EUA -> Reino Unido
-    g.adicionarAresta(2, 3, 1100,  500,  2 * 60);   // Reino Unido -> Franca
-    g.adicionarAresta(3, 4,  920,  520,  3 * 60);   // Franca -> Paises Baixos
-    g.adicionarAresta(4, 5,  980,  985, 13 * 60);   // Paises Baixos -> Eslovaquia
-    g.adicionarAresta(5, 6,  550,  660,  6 * 60);   // Eslovaquia -> Alemanha
-    g.adicionarAresta(6, 7, 1100, 1180,  2 * 60);   // Alemanha -> Italia
+    
+    // Exemplo pra mim nn precisar ir lá em cima checar
+    // Origem, Destino, Custo, Distancia, Tempo
+    // g.adicionarAresta(0, 1, 5500, 8170, 24 * 60);   // Brasil -> EUA
 
-    g.adicionarAresta(0, 2, 4500, 9500, 12 * 60);   // Brasil -> Reino Unido
-    g.adicionarAresta(0, 3, 4600, 9700, 12 * 60);   // Brasil -> Franca
-    g.adicionarAresta(1, 3, 4500, 5840,  8 * 60);   // EUA -> Franca
-    g.adicionarAresta(3, 7,  700, 1100,  2 * 60);   // Franca -> Italia
-    g.adicionarAresta(4, 7,  800, 1300,  2 * 60);   // Paises Baixos -> Italia
-    g.adicionarAresta(5, 7,  650, 1000,  3 * 60);   // Eslovaquia -> Italia
-    g.adicionarAresta(6, 4,  350,  575,  90);       // Alemanha -> Paises Baixos
 
     int origem = 0;   // Brasil
     int destino = 7;  // Italia
