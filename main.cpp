@@ -135,7 +135,7 @@ vector<vector<int>> montarMatriz(const GrafoPonderado& g, Criterio c) {
 }
 
 void mostrarMatriz(const GrafoPonderado& g, const string& titulo, const vector<vector<int>>& m) {
-    cout << "\n=== " << titulo << " ===\n";
+    cout << "\n=== " << titulo << " ===\n"; // Claude ajudou a deixa o cout mais bonito
     cout << setw(16) << " ";
     for (int j = 0; j < g.numVertices; j++) cout << setw(16) << g.nomes[j];
     cout << "\n";
@@ -176,6 +176,7 @@ void prim(const GrafoPonderado& g, int inicio, Criterio criterio) {
         }
     }
 
+    // claude ajudou a fazer esta parte principalmente
     cout << "\n=== ARVORE GERADORA MINIMA (Prim) ===\n";
     int totalCusto = 0, totalDist = 0, totalTempo = 0;
     for (int v = 0; v < g.numVertices; v++) {
@@ -244,9 +245,6 @@ int main() {
     g.adicionarAresta(7, 3, 780, 1420, 2); // Itália -> França
     g.adicionarAresta(7, 5, 1100, 1180, 2); // Itália -> Alemanha
     g.adicionarAresta(7, 6, 620, 1120, 1.75); // Itália -> Eslováquia
-
-
-
 
     int origem = 0;   // Brasil
     int destino = 7;  // Italia
