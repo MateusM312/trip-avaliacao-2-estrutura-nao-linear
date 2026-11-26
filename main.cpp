@@ -32,7 +32,7 @@ public:
     vector<string> nomes;
     vector<vector<Aresta>> listaAdj;
 
-    GrafoPonderado(int vertices) : numVertices(vertices) {
+    GrafoPonderado(int vertices) : numVertices(vertices) { // construtor
         listaAdj.resize(vertices);
         nomes.resize(vertices);
     }
